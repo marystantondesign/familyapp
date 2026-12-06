@@ -25,7 +25,7 @@ export function NewAlbum() {
     <form className="new-album" onSubmit={submit}>
       <div className="field">
         <label htmlFor="new-album-title">Album name</label>
-        <input id="new-album-title" autoFocus placeholder="Memrie's wedding" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <input id="new-album-title" autoFocus placeholder="Ana's wedding" value={title} onChange={(e) => setTitle(e.target.value)} />
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="actions" style={{ marginTop: 0 }}>

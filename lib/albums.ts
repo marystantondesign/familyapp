@@ -110,7 +110,7 @@ export function albumsFor(photoId: number) {
       where x.photo_id = $1 order by a.title`, [photoId]);
 }
 
-/** Tidy spacing and start with a capital, so "memrie's wedding" shows as "Memrie's wedding". */
+/** Tidy spacing and start with a capital, so "ana's wedding" shows as "Ana's wedding". */
 export const cleanTitle = (t: unknown) => {
   const s = String(t ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
   return s.charAt(0).toUpperCase() + s.slice(1);

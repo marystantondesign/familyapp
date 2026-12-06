@@ -37,7 +37,7 @@ const dayOf = (iso: string) => {
   return d.toLocaleDateString("en-US", { month: "long", day: "numeric", ...(d.getFullYear() !== new Date().getFullYear() && { year: "numeric" }) });
 };
 
-/** "Scott and Nadia", "Cindy and 4 others", or "You, Cindy, and 4 others" (you always come first). */
+/** "Sam and Ana", "Lee and 4 others", or "You, Lee, and 4 others" (you always come first). */
 function summary(list: Praying[]) {
   const n = list.length;
   if (!n) return "";

@@ -20,7 +20,7 @@ export async function whoAmI(s: Session): Promise<Me> {
 
 /**
  * People who can sign in, for the sign-in picker: those with "Can sign in" on (lib/signin), in family order,
- * then anyone else switched on (like Abe) A to Z.
+ * then anyone else switched on (like a son-in-law) A to Z.
  */
 export async function pickablePeople() {
   const [allowed, order] = await Promise.all([signInIds(), familyOrder()]);

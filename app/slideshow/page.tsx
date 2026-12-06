@@ -28,7 +28,7 @@ export default async function SlideshowPage({ searchParams }: { searchParams: Pr
   const start = Math.max(0, slides.findIndex((s) => s.id === startId));
   const exitHref = startId ? `/photos/${startId}${qs ? `?${qs}` : ""}` : `/browse${qs ? `?${qs}` : ""}`;
 
-  // The active filters as chips, like "Danielle".
+  // The active filters as chips, like "Ana".
   const name = (list: { id: number; name: string }[], id: number) => list.find((x) => x.id === id)?.name;
   const chips = [
     ...ids(sp.people).map((id) => name(people, id)),

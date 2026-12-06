@@ -14,7 +14,7 @@ export const SITE_KEYS = ["site_name", "site_short_name", "leader_name", "leader
 export type SiteKey = (typeof SITE_KEYS)[number];
 
 export type Site = {
-  /** "Family App" until the admin names the site, like "Dunya Family". */
+  /** "Family App" until the admin names the site, like "The Rivera Family". */
   name: string;
   /** Under the app icon on phones. */
   shortName: string;

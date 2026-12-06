@@ -35,7 +35,7 @@ export function AlbumPicker({ albums, value, onChange }: { albums: AlbumOption[]
       {naming && (
         <div className="field">
           <label htmlFor="album-name" className="sr-only">New album name</label>
-          <input id="album-name" autoFocus placeholder="Memrie's wedding" value={value.newTitle} onChange={(e) => onChange({ newTitle: e.target.value })} />
+          <input id="album-name" autoFocus placeholder="Ana's wedding" value={value.newTitle} onChange={(e) => onChange({ newTitle: e.target.value })} />
           <span className="hint">A new album everyone can add to.</span>
         </div>
       )}
@@ -90,7 +90,7 @@ export function AlbumAdd({ albums, inAlbums = [], busy, onAdd }: {
       <form className="album-new" onSubmit={(e) => { e.preventDefault(); if (title.trim()) onAdd({ newTitle: title }); }}>
         <label htmlFor="album-new-title">{albums.length ? "Or start a new album" : "Start a new album"}</label>
         <div className="album-new-row">
-          <input id="album-new-title" placeholder="Memrie's wedding" value={title} onChange={(e) => setTitle(e.target.value)} />
+          <input id="album-new-title" placeholder="Ana's wedding" value={title} onChange={(e) => setTitle(e.target.value)} />
           <button className="btn btn-primary" disabled={busy || !title.trim()}>Add</button>
         </div>
       </form>

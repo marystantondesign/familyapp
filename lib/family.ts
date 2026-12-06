@@ -115,8 +115,8 @@ function descend(f: Family, id: number, seen: Set<number>, root = false): TreeNo
   const placed = new Set<number>();
   // Children go by their recorded parents. A child with only this person recorded is the couple's child when this
   // person has one partner, no children with anyone else, and the partner isn't linked to any of the children yet:
-  // families often add a spouse and the children without linking the spouse to each child (Jenni and Abe). When the
-  // partner is linked to some children but not others (Freed to Afreen, not Elise), the difference is on purpose,
+  // families often add a spouse and the children without linking the spouse to each child. When the
+  // partner is linked to some children but not others, the difference is on purpose,
   // and the others hang from this person alone.
   const ownKids = f.children(id).filter((k) => !seen.has(k));
   const solo = partnerIds.length === 1 && !f.byId.get(partnerIds[0])?.coparent ? partnerIds[0] : null;

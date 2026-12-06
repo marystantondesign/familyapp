@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     [name, s.did, s.name, address, address ? new Date().toISOString() : null, address ? s.did : null, body.shareAddress !== false]);
   if (m && d)
     await q(`insert into birthdays (person_id, month, day, year, created_by_device, created_by_name) values ($1,$2,$3,$4,$5,$6)`, [row.id, m, d, y, s.did, s.name]);
-  // "Child of Danielle" means Danielle is their parent.
+  // "Child of Ana" means Ana is their parent.
   // Placing someone in the tree is for the admin only.
   const rel = isAdmin(s) ? body.relation : null;
   let note: string | null = null;

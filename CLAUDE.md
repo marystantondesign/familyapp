@@ -30,7 +30,7 @@ npm run build runs scripts/setup-db.ts first, which applies db/schema.sql (idemp
 - Route files may only export handlers. Shared helpers go in lib/ (Next fails the build otherwise).
 - After a save that changes server data, client components use window.location.assign or router.refresh so pages aren't stale.
 - UI copy: sentence case, plain verbs, no em dashes, no exclamation points.
-- Show names through displayName or byName (lib/names). Stored names can be lowercase ("mary"); the site always shows them capitalized.
+- Show names through displayName or byName (lib/names). Stored names can be lowercase ("ana"); the site always shows them capitalized.
 - On phones, inputs stay 16px so iOS doesn't zoom. Use the .desktop-only and .phone-only classes (760px breakpoint) for layout differences.
 
 ## Sessions and coming in

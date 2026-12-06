@@ -140,7 +140,7 @@ create table if not exists settings (
   updated_at timestamptz not null default now()
 );
 
--- Shared albums, like "Memrie's wedding". Separate from occasions. Anyone can add photos to any album.
+-- Shared albums, like "Ana's wedding". Separate from occasions. Anyone can add photos to any album.
 create table if not exists albums (
   id serial primary key,
   title text not null,
@@ -204,7 +204,7 @@ create table if not exists homepage_photos (
   created_at timestamptz not null default now()
 );
 
--- An optional name for a photo ("Afreen at the bead shop"). When blank, the occasion and year show instead.
+-- An optional name for a photo ("Ana at the bead shop"). When blank, the occasion and year show instead.
 alter table photos add column if not exists title text;
 
 -- Comments on photos. Whoever wrote one, or the admin, can delete it (soft, restorable).

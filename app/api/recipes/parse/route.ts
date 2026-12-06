@@ -36,7 +36,7 @@ Split and structure it. Do not rewrite it.
 - Each ingredient is one row. Put the amount and unit in qty (like "2 cups", "1 tbsp", "3/4 cup") and the rest in item. If there is no amount ("salt and pepper to taste"), leave qty empty.
 - Break the method into steps at natural points, usually one sentence or one action each. A run-on paragraph becomes several steps using the same words.
 - You may expand an abbreviation only when its meaning is certain from context (for example "b.p." next to flour and salt is baking powder). Otherwise leave it as written.
-- title: the recipe's name in sentence case ("Chicken and dumplings"). If the text names whose recipe it is ("- Mama", "Aunt Helen's"), leave that out of the title and put it in from_hint.
+- title: the recipe's name in sentence case ("Chicken and dumplings"). If the text names whose recipe it is ("- Mama", "Aunt Rosa's"), leave that out of the title and put it in from_hint.
 - If something isn't in the text, return an empty string or empty list. Never invent content.`;
 
 type Parsed = { title: string; servings: string; from_hint: string; ingredients: { qty: string; item: string }[]; steps: string[] };

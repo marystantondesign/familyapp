@@ -4,7 +4,7 @@ type Creator = { name: string; first: string; avatarUrl: string | null };
 
 /**
  * An album card: an even 2x2 cover of four photos (fewer than four: the first photo fills the square), the title,
- * how many photos, and for albums someone made, their profile photo at the end of that line ("Made by Lucy" on hover).
+ * how many photos, and for albums someone made, their profile photo at the end of that line ("Made by Ana" on hover).
  */
 export function AlbumCard({ href, title, count, photos, creator, className = "" }: {
   href: string; title: string; count: number; photos: { id: number; url: string }[]; creator?: Creator | null; className?: string;

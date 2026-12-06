@@ -1,5 +1,5 @@
 /**
- * Names as they're shown: "mary" shows as "The admin", "aunt rose" as "Aunt Rose". Only lowercase first letters change,
+ * Names as they're shown: "ana" shows as "Ana", "aunt rose" as "Aunt Rose". Only lowercase first letters change,
  * so "McKay" stays "McKay". Stored names are left as they are.
  */
 export const displayName = (name: string) => name.replace(/(^|[\s-])(\p{Ll})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase());
