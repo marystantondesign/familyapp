@@ -1,4 +1,5 @@
 "use client";
+import { rootLabel, useSite } from "./SiteContext";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -91,6 +92,7 @@ export function FamilyTree({ tree, earlier, siblings, everyone, earlierTree, ope
   /** Start with earlier generations showing (coming back from a sibling's family page). */
   openEarlier?: boolean;
 }) {
+  const site = useSite();
   const router = useRouter();
   const hasEarlier = earlier.length > 0 || siblings.length > 0;
   // Earlier generations start hidden, unless coming back from a sibling's tree.
@@ -155,7 +157,7 @@ export function FamilyTree({ tree, earlier, siblings, everyone, earlierTree, ope
             <Link href={`/people/${root.id}`} className="tdot tdot-root">
               <Face p={root} />
               <span className="tdot-name">{rootName}</span>
-              <span className="tdot-sub">Matriarch</span>
+              <span className="tdot-sub">{rootLabel(site)}</span>
             </Link>
             {tree.children.length > 0 && <h2 className="tree-phone-label">Children, oldest first</h2>}
           </div>
@@ -172,7 +174,7 @@ export function FamilyTree({ tree, earlier, siblings, everyone, earlierTree, ope
           <div className="tree-desk tl-desk">
             <TreeCanvas tree={tree} onNarrow={setNarrow} earlier={showEarlier ? earlierTree : null} />
           </div>
-          {tree.children.length === 0 && <p className="muted tree-empty">No one is connected to {root.name} yet. The admin can add her children in Settings, then Family tree.</p>}
+          {tree.children.length === 0 && <p className="muted tree-empty">No one is connected to {root.name} yet. The admin can add {site.their} children in Settings, then Family tree.</p>}
         </div>
       ) : (
         <p className="muted tree-empty">The tree grows from one person. The admin can add them and their children in Settings, then Family tree.</p>

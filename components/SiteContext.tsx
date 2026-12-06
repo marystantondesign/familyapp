@@ -11,3 +11,6 @@ export function SiteProvider({ value, children }: { value: SiteInfo; children: R
 }
 
 export const useSite = () => useContext(SiteContext);
+
+/** The word under the family leader on the tree. */
+export const rootLabel = (s: SiteInfo) => (s.pronoun === "he" ? "Patriarch" : s.pronoun === "they" ? "Family leader" : "Matriarch");

@@ -35,6 +35,12 @@ const THEIR: Record<Pronoun, string> = { she: "her", he: "his", they: "their" };
 const OBJECT: Record<Pronoun, string> = { she: "her", he: "him", they: "them" };
 const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 
+/** A name short enough for under a phone icon: "The Rivera Family" becomes "Rivera Family", then "Rivera" if still long. */
+export function shortOf(name: string) {
+  const n = name.replace(/^the\s+/i, "");
+  return n.length > 14 ? n.split(" ")[0] : n;
+}
+
 export const getSite = cache(async (): Promise<Site> => {
   const rows = await q<{ key: string; value: string | null }>(`select key, value from settings where key = any($1::text[])`, [[...SITE_KEYS]])
     .catch(() => []);
@@ -46,7 +52,7 @@ export const getSite = cache(async (): Promise<Site> => {
   const name = saved.site_name || "Family App";
   return {
     name,
-    shortName: saved.site_short_name || (name.length > 12 ? name.split(" ")[0] : name),
+    shortName: saved.site_short_name || shortOf(name),
     leader,
     pronoun,
     their,

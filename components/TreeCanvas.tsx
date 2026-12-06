@@ -1,4 +1,5 @@
 "use client";
+import { rootLabel, useSite } from "./SiteContext";
 import Link from "next/link";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { FPerson, TreeNode } from "@/lib/family";
@@ -75,6 +76,7 @@ export function TreeCanvas({ tree, earlier, branch, onNarrow }: {
   /** A sibling's own family page: `tree` is rooted at them, with this line under their name. */
   branch?: { sub: string };
 }) {
+  const site = useSite();
   const wrap = useRef<HTMLDivElement>(null);
   const measure = useMeasure();
   const [room, setRoom] = useState(0);
@@ -92,8 +94,8 @@ export function TreeCanvas({ tree, earlier, branch, onNarrow }: {
   const scale = room && natural > room ? room / natural : 1;
   const layout = useMemo(() => {
     const w = room && natural <= room ? room : natural;
-    return branch ? layoutBranch(tree, branch.sub, measure, w) : layoutTree(tree, measure, measure, w, earlier);
-  }, [tree, measure, room, natural, earlier, branch]);
+    return branch ? layoutBranch(tree, branch.sub, measure, w) : layoutTree(tree, measure, measure, w, earlier, rootLabel(site));
+  }, [tree, measure, room, natural, earlier, branch, site]);
   const narrowRef = useRef<boolean | null>(null);
   useLayoutEffect(() => {
     if (!room) return;

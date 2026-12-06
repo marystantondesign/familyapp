@@ -240,7 +240,7 @@ export function StoriesIndex({ stories, featuredId, people, occasions, decades, 
           <p>No stories match these filters.</p>
           <button type="button" className="btn" onClick={() => { clear(); setTheme(null); }}>Clear filters</button>
         </div>
-      ) : <p className="muted">Her stories are on their way.</p>}
+      ) : <p className="muted">{site.their.charAt(0).toUpperCase() + site.their.slice(1)} stories are on their way.</p>}
 
       {showBook && <div className="si-book" role="region" aria-label="Printed book">
         <span className="si-book-text"><Icon name="book" size={20} /> These stories are becoming a printed book.</span>

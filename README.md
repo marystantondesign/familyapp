@@ -4,10 +4,10 @@ A private family site for photos, birthdays, and gatherings. One shared family p
 
 ## Make it yours
 
-After the first deploy, sign in with the admin password and:
+After the first deploy, open the site and type the **admin password**. On a brand-new site that opens a short setup instead of "Who are you?":
 
-1. **Add the first person** (Add, then Add someone). Usually the family leader: the grandparent, parent, or uncle your family gathers around.
-2. **Settings, Admin, Family details.** Name the site (for example "The Rivera Family"), pick the family leader, say what the family calls them ("Grandma", "Papa", "Mammaw"), choose her, his, or their, and write the homepage headline. The stories section is named from this ("In Her Words", "In His Words"), and so are "Have a memory of ...?" and "... through the years".
+1. **Your name, the family leader, and the site name.** The family leader is the person your family gathers around (a grandmother, grandfather, mom, dad, or uncle). Say what the family calls them ("Grandma", "Papa", "Mammaw") and choose her, his, or their. The site adds you both and signs you in.
+2. **Settings, Admin, Family details** opens next. Change any of it there later: the site name, the leader, the homepage headline. The stories section is named from it ("In Her Words", "In His Words"), and so are "Have a memory of ...?", "... through the years", and the word under the leader on the tree (Matriarch, Patriarch).
 3. **Settings, Admin, Family tree.** Add the leader's children, grandchildren, brothers and sisters, and parents. Living relatives of the leader can sign in; switch "Can sign in" on (Edit profile) for anyone else, like a son-in-law.
 4. **Share the family password** so everyone can come in, pick themselves, and start adding photos.
 

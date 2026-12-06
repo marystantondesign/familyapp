@@ -13,6 +13,8 @@ A private family photo site: photos, a family tree, birthdays and gatherings, pr
 
 Everything personal comes from settings, edited in Settings, Admin, Family details (/admin/details, lib/site getSite, components/FamilyDetailsForm): site_name, site_short_name, leader_name (what the family calls the leader, like "Mammaw"), leader_pronoun (she, he, they), home_title, home_subtitle. The leader is the person at the top of the tree (settings tree_root_id, lib/featured findRoot; the first person added until it's set, also settable with "Top of the family tree" in Admin, Family tree). getSite fills defaults: "Family App", the leader's first name, "In Her Words" (storiesTitle), "All of us, from one [leader]." Client components read the same through components/SiteContext useSite, provided in the root layout; the leader's name is only sent to signed-in visitors. Never put a family's names, addresses, or photos in code, comments, or docs.
 
+First-time setup (lib/setup, components/ComeIn FirstRun): while the people table is empty, the admin password on /enter answers { setup: true } and the setup form adds the admin (can_sign_in on) and the leader (tree_root_id), saves the site name and leader settings, and signs the admin in. Once anyone exists, it never shows again.
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, plain CSS in app/globals.css (design tokens on :root, no Tailwind). Neon Postgres through lib/db.ts (q(text, params)). Cloudflare R2 through lib/r2.ts with presigned PUT and GET. Sessions are signed JWT cookies (jose) in lib/session.ts. Middleware gates everything except /enter, /api/enter, and /api/calendar.

@@ -334,12 +334,12 @@ type Group = { g: KidGroup; kids: Sub | null; ext: Ext; tabW: number; w: number;
 type Prepared = { items: Item[]; segs: Seg[]; rootW: number; rootH: number; boxTop: number; boxH: number; groups: Group[]; natural: number; earlier: EarlierOut | null; earlierLabel?: string; rootTop: number };
 
 /** The root person, any partner beside her, and a box for each set of her children. Measured at natural size. */
-function prepare(tree: TreeNode, m: Measure, tabMeasure: Measure, earlier?: Earlier | null): Prepared {
+function prepare(tree: TreeNode, m: Measure, tabMeasure: Measure, earlier?: Earlier | null, rootLabel = "Matriarch"): Prepared {
   const root = tree.person;
   const size = dia(0);
   const rootNameW = m(root.name, font(0), true);
   const rootH = size + NAME_GAP + nameH(font(0)) + 15;
-  const items: Item[] = [{ key: `m${root.id}`, p: root, kind: "member", x: 0, y: size / 2, size, fontSize: font(0), name: "under", bold: true, sub: "Matriarch" }];
+  const items: Item[] = [{ key: `m${root.id}`, p: root, kind: "member", x: 0, y: size / 2, size, fontSize: font(0), name: "under", bold: true, sub: rootLabel }];
   const segs: Seg[] = [];
   const l = -Math.max(size, rootNameW) / 2;
   let r = -l;
@@ -432,8 +432,9 @@ function place(pr: Prepared, width: number): Layout {
 }
 
 /** The tree at its natural (narrowest) width, or spread to `width` when there's more room. */
-export function layoutTree(tree: TreeNode, m: Measure, tabMeasure: Measure, width = 0, earlier?: Earlier | null): Layout {
-  const pr = prepare(tree, m, tabMeasure, earlier);
+/** rootLabel: the word under the leader (Matriarch, Patriarch, Family leader; see components/SiteContext rootLabel). */
+export function layoutTree(tree: TreeNode, m: Measure, tabMeasure: Measure, width = 0, earlier?: Earlier | null, rootLabel?: string): Layout {
+  const pr = prepare(tree, m, tabMeasure, earlier, rootLabel);
   return place(pr, Math.max(width, pr.natural));
 }
 

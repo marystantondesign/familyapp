@@ -2,6 +2,9 @@
 import { useState } from "react";
 import type { SiteKey } from "@/lib/site";
 
+// Same rule as lib/site shortOf (kept here so the form doesn't pull in server code).
+const shortOf = (name: string) => { const n = name.replace(/^the\s+/i, ""); return n.length > 14 ? n.split(" ")[0] : n; };
+
 type Props = {
   saved: Record<SiteKey, string>;
   people: { id: number; name: string }[];
@@ -42,7 +45,7 @@ export function FamilyDetailsForm({ saved, people, leaderId, defaults }: Props) 
       </div>
       <div className="field">
         <label htmlFor="fd-short">Short name for phones</label>
-        <input id="fd-short" value={v.site_short_name} onChange={set("site_short_name")} placeholder={v.site_name ? v.site_name.split(" ")[0] : "Family App"} maxLength={20} />
+        <input id="fd-short" value={v.site_short_name} onChange={set("site_short_name")} placeholder={shortOf(v.site_name || "Family App")} maxLength={20} />
         <span className="small muted">Shown under the icon when someone adds the site to their home screen.</span>
       </div>
 
