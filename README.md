@@ -4,12 +4,13 @@ A private family site for photos, birthdays, and gatherings. One shared family p
 
 ## Make it yours
 
-After the first deploy, open the site and type the **admin password**. On a brand-new site that opens a short setup instead of "Who are you?":
+After the first deploy, open the site. A site nobody has claimed yet shows **Set up your family site**:
 
-1. **Your name, the family leader, and the site name.** The family leader is the person your family gathers around (a grandmother, grandfather, mom, dad, or uncle). Say what the family calls them ("Grandma", "Papa", "Mammaw") and choose her, his, or their. The site adds you both and signs you in.
-2. **Settings, Admin, Family details** opens next. Change any of it there later: the site name, the leader, the homepage headline. The stories section is named from it ("In Her Words", "In His Words"), and so are "Have a memory of ...?", "... through the years", and the word under the leader on the tree (Matriarch, Patriarch).
-3. **Settings, Admin, Family tree.** Add the leader's children, grandchildren, brothers and sisters, and parents. Living relatives of the leader can sign in; switch "Can sign in" on (Edit profile) for anyone else, like a son-in-law.
-4. **Share the family password** so everyone can come in, pick themselves, and start adding photos.
+1. **The invite code** (SETUP_CODE, from whoever deployed the site), then your email, your own admin password, and the family password everyone else will use. Only the first person with the code can do this; after that the code does nothing. Change either password later in Settings, Admin, Passwords.
+2. **Your name, the family leader, and the site name.** The family leader is the person your family gathers around (a grandmother, grandfather, mom, dad, or uncle). Say what the family calls them ("Grandma", "Papa", "Mammaw") and choose her, his, or their. The site adds you both and signs you in.
+3. **Settings, Admin, Family details** opens next. Change any of it there later: the site name, the leader, the homepage headline. The stories section is named from it ("In Her Words", "In His Words"), and so are "Have a memory of ...?", "... through the years", and the word under the leader on the tree (Matriarch, Patriarch).
+4. **Settings, Admin, Family tree.** Add the leader's children, grandchildren, brothers and sisters, and parents. Living relatives of the leader can sign in; switch "Can sign in" on (Edit profile) for anyone else, like a son-in-law.
+5. **Share the family password** so everyone can come in, pick themselves, and start adding photos.
 
 Everything else starts empty: photos, albums, birthdays, gatherings, prayer requests, recipes, and stories all come from the family.
 
@@ -29,7 +30,7 @@ Everything else starts empty: photos, albums, birthdays, gatherings, prayer requ
 - **Family:** a family tree (children with partners, grandchildren, and deeper branches on request), earlier generations, find a person, and groups for extended family, family friends, and people not in the tree yet. Relationships are added on Edit a person or when adding someone.
 - **Person pages:** profile photo, birthday, mailing address with copy, anniversary, coming up, family, often photographed with, and their photos. Edit a person covers name, birthday with optional year, address with a share switch, important dates, family, in memory, and removing them.
 - **Birthdays and gatherings:** a month calendar with colored dots, upcoming birthday cards ("Turns 52" when a birth year is saved), gatherings with edit and delete, an address book, and a calendar feed for Google, Apple, and Outlook.
-- **Admin:** Family details (site name, family leader, homepage headline), Homepage photos, Recently deleted with Restore, and changing the family password.
+- **Admin:** Family details (site name, family leader, homepage headline), Homepage photos, Recently deleted with Restore, and changing the family password and your own admin email and password.
 
 ## Permissions
 
@@ -46,7 +47,7 @@ Everything else starts empty: photos, albums, birthdays, gatherings, prayer requ
 1. Install: npm install
 2. Database: create a Neon Postgres database. Put the URL in .env as DATABASE_URL, then run npm run db:setup
 3. Photo storage: create a Cloudflare R2 bucket. Keep public access off. Create an R2 API token with read and write on that bucket. Add the CORS policy below so browsers can upload directly.
-4. Passwords: run npm run hash-password -- "family password" and npm run hash-password -- "admin password". Paste the outputs into FAMILY_PASSWORD_HASH and ADMIN_PASSWORD_HASH. After that, the admin can change the family password from the site (Admin, Family password).
+4. Invite code: set SETUP_CODE to a code you make up (like FAMILY-7Q2M-K8RD) and give it to the new owner. They choose the admin and family passwords on the site. (FAMILY_PASSWORD_HASH and ADMIN_PASSWORD_HASH are optional; ADMIN_PASSWORD_HASH from npm run hash-password -- "password" is a way back in if the admin password is forgotten.)
 5. Secrets: SESSION_SECRET from openssl rand -base64 48, CALENDAR_TOKEN from openssl rand -hex 24
 6. Run locally: npm run dev
 7. Deploy: push to GitHub, import into Vercel, and add the same environment variables. Every production build runs the database setup first, so new tables and columns are added before the new code goes live. Make a Neon backup branch before publishing a change that touches db/schema.sql.

@@ -136,7 +136,7 @@ export default async function YouPage() {
             <li><SharePreviewToggle initial={await previewsOn()} /></li>
             <li>
               <Link href="/admin/password">
-                <span><strong>Family password</strong><span>Change it. Everyone will need the new one.</span></span>
+                <span><strong>Passwords</strong><span>The family password, and your own admin sign-in.</span></span>
                 <Icon name="chevronRight" className="chev" />
               </Link>
             </li>

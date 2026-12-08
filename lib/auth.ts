@@ -8,7 +8,7 @@ import { SESSION_COOKIE, verifySession, type Session } from "./session";
 /**
  * The family password can be changed from the site (Admin, Family password). It's saved in settings, with a version
  * number that goes up on every change. Family sessions remember the version they came in with, so changing the
- * password signs out every family device. The admin password stays in the environment and is never affected.
+ * password signs out every family device. The admin password never changes with it.
  */
 export const familyPassword = cache(async () => {
   const rows = await q<{ key: string; value: string | null }>(
@@ -17,8 +17,25 @@ export const familyPassword = cache(async () => {
   return { hash: get("family_password_hash") ?? process.env.FAMILY_PASSWORD_HASH, version: Number(get("family_password_version")) || 0 };
 });
 
+/**
+ * The admin account: the email and password the owner chose when they claimed the site with the invite code
+ * (settings admin_email, admin_password_hash; lib/claim). ADMIN_PASSWORD_HASH in the environment also works, as a
+ * way back in if the admin password is forgotten. A site with neither is unclaimed: /enter asks for the invite code.
+ */
+export const adminAccount = cache(async () => {
+  const rows = await q<{ key: string; value: string | null }>(
+    `select key, value from settings where key in ('admin_password_hash', 'admin_email')`).catch(() => []);
+  const get = (k: string) => rows.find((r) => r.key === k)?.value || null;
+  const hash = get("admin_password_hash");
+  return { hash, email: get("admin_email"), claimed: !!(hash || process.env.ADMIN_PASSWORD_HASH) };
+});
+
+export async function isAdminPassword(pw: string) {
+  return checkPassword(pw, (await adminAccount()).hash ?? undefined) || checkPassword(pw, process.env.ADMIN_PASSWORD_HASH);
+}
+
 export async function roleForPassword(pw: string) {
-  if (checkPassword(pw, process.env.ADMIN_PASSWORD_HASH)) return "admin" as const;
+  if (await isAdminPassword(pw)) return "admin" as const;
   if (checkPassword(pw, (await familyPassword()).hash)) return "family" as const;
   return null;
 }

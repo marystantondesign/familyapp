@@ -15,13 +15,17 @@ export function Sprig({ size = 48 }: { size?: number }) {
   );
 }
 
-/** Come in: the family password, then "Who's here?" (only people who can sign in). */
-export function ComeIn({ next, changed }: { next: string; changed?: boolean }) {
+/**
+ * Come in: the family password, then "Who's here?" (only people who can sign in).
+ * A site nobody has claimed yet asks for the invite code first (Claim), then goes on to first-time setup.
+ */
+export function ComeIn({ next, changed, unclaimed }: { next: string; changed?: boolean; unclaimed?: boolean }) {
   const site = useSite();
   const [password, setPassword] = useState("");
   const [people, setPeople] = useState<Pickable[] | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
   const [setup, setSetup] = useState(false);
+  const [claiming, setClaiming] = useState(!!unclaimed);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -59,6 +63,8 @@ export function ComeIn({ next, changed }: { next: string; changed?: boolean }) {
     }
   }
 
+  if (claiming) return <Claim onClaimed={(adminPassword) => { setPassword(adminPassword); setClaiming(false); setSetup(true); }} />;
+
   if (setup) return <FirstRun password={password} onCancel={() => { setSetup(false); setPassword(""); }} />;
 
   if (people) {
@@ -81,6 +87,67 @@ export function ComeIn({ next, changed }: { next: string; changed?: boolean }) {
           <input id="pw" type="password" autoComplete="current-password" value={password}
             onChange={(e) => setPassword(e.target.value)} required autoFocus />
         </div>
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
+      <button className="btn btn-primary come-in-go" disabled={busy}>{busy ? "One moment" : "Continue"}</button>
+    </form>
+  );
+}
+
+/**
+ * Claiming a brand-new site with the invite code: the owner's admin email and password, and the family password
+ * everyone else will use (lib/claim). Only the first person with the code can do this.
+ */
+function Claim({ onClaimed }: { onClaimed: (adminPassword: string) => void }) {
+  const [f, setF] = useState({ code: "", email: "", adminPassword: "", adminConfirm: "", familyPassword: "", familyConfirm: "" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    if (f.adminPassword.trim() !== f.adminConfirm.trim()) return setError("The two admin passwords don't match.");
+    if (f.familyPassword.trim() !== f.familyConfirm.trim()) return setError("The two family passwords don't match.");
+    setBusy(true);
+    const res = await fetch("/api/enter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ claim: f }) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) { setError(out.error ?? "That didn't work. Try again."); setBusy(false); return; }
+    onClaimed(f.adminPassword.trim());
+  }
+
+  return (
+    <form className="come-in" onSubmit={submit}>
+      <div className="come-in-head">
+        <Sprig />
+        <h1>Set up your family site</h1>
+        <p>Type the invite code you were given, then make your admin sign-in and the password your family will use.</p>
+      </div>
+      <div className="field">
+        <label htmlFor="cl-code">Invite code</label>
+        <input id="cl-code" value={f.code} onChange={set("code")} autoComplete="off" autoCapitalize="characters" required autoFocus />
+      </div>
+      <div className="field">
+        <label htmlFor="cl-email">Your email</label>
+        <input id="cl-email" type="email" value={f.email} onChange={set("email")} autoComplete="email" required />
+      </div>
+      <div className="field">
+        <label htmlFor="cl-admin">Your admin password</label>
+        <span className="small muted">Just for you. It lets you manage the site. At least 8 characters.</span>
+        <input id="cl-admin" type="password" value={f.adminPassword} onChange={set("adminPassword")} autoComplete="new-password" required minLength={8} />
+      </div>
+      <div className="field">
+        <label htmlFor="cl-admin2">Type it again</label>
+        <input id="cl-admin2" type="password" value={f.adminConfirm} onChange={set("adminConfirm")} autoComplete="new-password" required />
+      </div>
+      <div className="field">
+        <label htmlFor="cl-family">Family password</label>
+        <span className="small muted">The one you&apos;ll share with everyone. At least 6 characters. You can change it later.</span>
+        <input id="cl-family" type="password" value={f.familyPassword} onChange={set("familyPassword")} autoComplete="off" required minLength={6} />
+      </div>
+      <div className="field">
+        <label htmlFor="cl-family2">Type it again</label>
+        <input id="cl-family2" type="password" value={f.familyConfirm} onChange={set("familyConfirm")} autoComplete="off" required />
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       <button className="btn btn-primary come-in-go" disabled={busy}>{busy ? "One moment" : "Continue"}</button>

@@ -3,6 +3,7 @@ import { pickablePeople, resolveMe } from "@/lib/me";
 import { familyPassword, roleForPassword } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { pickerPhoto } from "@/lib/promPhoto";
+import { claimSite, type ClaimBody } from "@/lib/claim";
 import { isFirstRun, runSetup, type SetupBody } from "@/lib/setup";
 import { cookieOptions, DEVICE_COOKIE, SESSION_COOKIE, signSession, verifySession } from "@/lib/session";
 
@@ -15,15 +16,27 @@ const WINDOW = "15 minutes";
  * (lib/signin) are offered or accepted; there's no way to add yourself.
  * A brand-new site (no people yet) with the admin password answers { setup: true } instead, and
  * { password, setup: {...} } adds the admin and the family leader (lib/setup) and signs the admin in.
+ * Before all that, an unclaimed site takes { claim: {...} }: the invite code, the admin email and password, and the
+ * family password (lib/claim). It answers { setup: true }, and setup goes on with the new admin password.
  */
 export async function POST(req: NextRequest) {
-  const body = (await req.json()) as { password?: string; check?: boolean; personId?: number; setup?: SetupBody };
+  const body = (await req.json()) as { password?: string; check?: boolean; personId?: number; setup?: SetupBody; claim?: ClaimBody };
 
   // Slow down guessing: five wrong passwords from one place in 15 minutes, then a wait.
   const key = (req.headers.get("x-forwarded-for")?.split(",")[0] || req.headers.get("x-real-ip") || "unknown").trim();
   const [recent] = await q<{ n: number }>(`select count(*)::int as n from login_attempts where key = $1 and at > now() - $2::interval`, [key, WINDOW]);
   if ((recent?.n ?? 0) >= LIMIT)
     return NextResponse.json({ error: "Too many tries. Wait 15 minutes and try again." }, { status: 429 });
+
+  if (body.claim) {
+    const out = await claimSite(body.claim);
+    if ("error" in out) {
+      if (out.status === 401) await q(`insert into login_attempts (key) values ($1)`, [key]);
+      return NextResponse.json({ error: out.error }, { status: out.status });
+    }
+    await q(`delete from login_attempts where key = $1`, [key]);
+    return NextResponse.json({ ok: true, setup: true });
+  }
 
   const role = await roleForPassword(body.password ?? "");
   if (!role) {
