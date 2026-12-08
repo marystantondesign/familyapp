@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { readFileSync } from "fs";
 import { neon } from "@neondatabase/serverless";
+import { databaseUrl } from "../lib/dbUrl";
 
 async function main() {
   // Vercel also builds preview copies of other branches, and they share the live database.
@@ -9,8 +10,8 @@ async function main() {
     console.log(`Skipping database setup for a ${process.env.VERCEL_ENV} build.`);
     return;
   }
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set");
+  const url = databaseUrl();
+  if (!url) throw new Error("No database is connected. In Vercel, open the project, then Storage, and connect a Neon database. Then redeploy.");
   const sql = neon(url);
   const statements = readFileSync("db/schema.sql", "utf8")
     .split(/;\s*\n/)

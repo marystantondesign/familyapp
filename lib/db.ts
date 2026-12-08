@@ -1,10 +1,11 @@
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
+import { databaseUrl } from "./dbUrl";
 
 let client: NeonQueryFunction<false, false> | null = null;
 
 function db() {
   if (!client) {
-    const url = process.env.DATABASE_URL;
+    const url = databaseUrl();
     if (!url) throw new Error("DATABASE_URL is not set");
     client = neon(url);
   }
