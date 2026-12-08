@@ -11,7 +11,11 @@ async function main() {
     return;
   }
   const url = databaseUrl();
-  if (!url) throw new Error("No database is connected. In Vercel, open the project, then Storage, and connect a Neon database. Then redeploy.");
+  if (!url) {
+    // Let the site go live anyway: its sign-in page says what to connect (app/enter/page.tsx).
+    console.warn("No database is connected yet, so database setup is skipped. In Vercel: Storage, connect a Neon database, then redeploy.");
+    return;
+  }
   const sql = neon(url);
   const statements = readFileSync("db/schema.sql", "utf8")
     .split(/;\s*\n/)
