@@ -96,15 +96,15 @@ export function SetupWizard({ start = 0, adminPassword: known = "", onCancel }: 
           <form className="setup-form" onSubmit={submit}>
             <span className="setup-eyebrow">Step {step + 1} of 4</span>
             {step === 0 && <>
-              <h1>Welcome. Let’s open your family’s site.</h1>
-              <p className="setup-lede">Type the invite code you were sent. It works once, so the site is yours alone.</p>
+              <h1>Welcome, Brooke. Let’s open your family site.</h1>
+              <p className="setup-lede">Type the invite code I texted you. You’ll only need it once, and then you’ll set everything else up on your own.</p>
               <div className="field">
                 <label htmlFor="su-code">Invite code</label>
                 <input id="su-code" className="setup-code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="FAMILY-0000-0000"
                   autoComplete="off" autoCapitalize="characters" spellCheck={false} required autoFocus />
                 <span className="small muted">Capital letters or not, either works.</span>
               </div>
-              <p className="small muted">The person who set up this site keeps a maintenance key, so they can always get in to fix things.</p>
+              <p className="small muted">If anything ever breaks, just text me. I kept a spare key so I can hop in and fix it.</p>
             </>}
             {step === 1 && <>
               <h1>Make your admin sign-in</h1>
