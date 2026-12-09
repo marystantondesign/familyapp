@@ -122,6 +122,7 @@ function Claim({ onClaimed }: { onClaimed: (adminPassword: string) => void }) {
         <Sprig />
         <h1>Set up your family site</h1>
         <p>Type the invite code you were given, then make your admin sign-in and the password your family will use.</p>
+        <p className="small muted">The person who set up this site keeps a maintenance key, so they can always get in to fix things.</p>
       </div>
       <div className="field">
         <label htmlFor="cl-code">Invite code</label>

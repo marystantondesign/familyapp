@@ -47,7 +47,7 @@ Everything else starts empty: photos, albums, birthdays, gatherings, prayer requ
 1. Install: npm install
 2. Database: create a Neon Postgres database. Put the URL in .env as DATABASE_URL, then run npm run db:setup
 3. Photo storage: create a Cloudflare R2 bucket. Keep public access off. Create an R2 API token with read and write on that bucket. Add the CORS policy below so browsers can upload directly.
-4. Invite code: set SETUP_CODE to a code you make up (like FAMILY-7Q2M-K8RD) and give it to the new owner. They choose the admin and family passwords on the site. (FAMILY_PASSWORD_HASH and ADMIN_PASSWORD_HASH are optional; ADMIN_PASSWORD_HASH from npm run hash-password -- "password" is a way back in if the admin password is forgotten.)
+4. Invite code: set SETUP_CODE to a code you make up (like FAMILY-7Q2M-K8RD) and give it to the new owner. They choose the admin and family passwords on the site. (FAMILY_PASSWORD_HASH is optional. ADMIN_PASSWORD_HASH, from npm run hash-password -- "password", is the maintainer's key: it always signs in as admin, whatever the owner chooses, and the setup screen tells the owner it exists.)
 5. Secrets: SESSION_SECRET from openssl rand -base64 48, CALENDAR_TOKEN from openssl rand -hex 24
 6. Run locally: npm run dev
 7. Deploy: push to GitHub, import into Vercel, and add the same environment variables. Every production build runs the database setup first, so new tables and columns are added before the new code goes live. Make a Neon backup branch before publishing a change that touches db/schema.sql.

@@ -19,15 +19,16 @@ export const familyPassword = cache(async () => {
 
 /**
  * The admin account: the email and password the owner chose when they claimed the site with the invite code
- * (settings admin_email, admin_password_hash; lib/claim). ADMIN_PASSWORD_HASH in the environment also works, as a
- * way back in if the admin password is forgotten. A site with neither is unclaimed: /enter asks for the invite code.
+ * (settings admin_email, admin_password_hash; lib/claim). ADMIN_PASSWORD_HASH in the environment is the site
+ * maintainer's key: it always signs in as admin, whatever the owner's password is, and doesn't count as claiming the
+ * site. A site with no admin_password_hash in settings is unclaimed: /enter asks for the invite code.
  */
 export const adminAccount = cache(async () => {
   const rows = await q<{ key: string; value: string | null }>(
     `select key, value from settings where key in ('admin_password_hash', 'admin_email')`).catch(() => []);
   const get = (k: string) => rows.find((r) => r.key === k)?.value || null;
   const hash = get("admin_password_hash");
-  return { hash, email: get("admin_email"), claimed: !!(hash || process.env.ADMIN_PASSWORD_HASH) };
+  return { hash, email: get("admin_email"), claimed: !!hash };
 });
 
 export async function isAdminPassword(pw: string) {
