@@ -8,7 +8,7 @@ import type { FPerson, KidGroup, TreeNode } from "./family";
  */
 
 export type Measure = (text: string, size: number, bold?: boolean) => number;
-/** Before fonts can be measured (server render), a close estimate for Libre Caslon. */
+/** Before fonts can be measured (server render), a close estimate for the serif. */
 export const estimate: Measure = (t, size, bold) => t.length * size * (bold ? 0.6 : 0.52);
 
 const DIA = [72, 60, 46, 38, 32, 28];

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { BrowseFilters } from "@/components/BrowseFilters";
 import { BrowseResults } from "@/components/BrowseResults";
 import { Icon } from "@/components/Icon";
+import { EmptyState } from "@/components/EmptyState";
 import { albumOptions, myAlbumOptions } from "@/lib/albums";
 import { canRemove, getSession } from "@/lib/auth";
 import { decadesInUse, listOccasions, listPeople } from "@/lib/data";
@@ -130,6 +131,12 @@ export default async function Browse({ searchParams }: { searchParams: Promise<S
             <p>No favorites yet. Tap the star on any photo to save it here.</p>
             <Link href={href(sp, { favorites: undefined, order: sp.order === "favorited" ? undefined : sp.order })} className="btn">Show all photos</Link>
           </div>
+        ) : !hasFilters(filters) && total === 0 ? (
+          <EmptyState icon="photo" title="No photos yet" backdrop="photos"
+            actions={<><Link href="/upload" className="btn btn-primary">Add the first photos</Link><Link href="/albums" className="btn">Start an album</Link></>}
+            note="Anyone with the family password can add photos.">
+            Drag in a whole batch at once. Scans of old prints are welcome: the site won&apos;t trust the camera date on those.
+          </EmptyState>
         ) : <p className="muted">No photos match all of those yet. Try removing a filter.</p>}
 
         {total > page * PAGE && (

@@ -1,4 +1,5 @@
 "use client";
+import { EmptyState } from "./EmptyState";
 import { useSite } from "./SiteContext";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -43,9 +44,9 @@ function CardPhoto({ url, className }: { url: string | null; className: string }
  * Family stories, the index. Theme chips (one at a time), and Filters for the people, occasions, and decades a story
  * mentions: within a row any match counts, across rows (and the theme) all must match. Everything is in the URL.
  */
-export function StoriesIndex({ stories, featuredId, people, occasions, decades, initial, want: want0, canWant }: {
+export function StoriesIndex({ stories, featuredId, people, occasions, decades, initial, want: want0, canWant, admin = false }: {
   stories: StoryCard[]; featuredId: number | null; people: FilterPerson[]; occasions: Item[]; decades: number[];
-  initial: { theme: string | null; people: string; occasions: string; decades: string }; want: boolean; canWant: boolean;
+  initial: { theme: string | null; people: string; occasions: string; decades: string }; want: boolean; canWant: boolean; admin?: boolean;
 }) {
   const site = useSite();
   const bySlug = useMemo(() => new Map(people.map((p) => [p.slug, p.id])), [people]);
@@ -240,7 +241,15 @@ export function StoriesIndex({ stories, featuredId, people, occasions, decades, 
           <p>No stories match these filters.</p>
           <button type="button" className="btn" onClick={() => { clear(); setTheme(null); }}>Clear filters</button>
         </div>
-      ) : <p className="muted">{site.their.charAt(0).toUpperCase() + site.their.slice(1)} stories are on their way.</p>}
+      ) : (
+        <EmptyState icon="book" tone="vermilion" title={`${site.their.charAt(0).toUpperCase() + site.their.slice(1)} stories are on their way`}
+          actions={admin ? <Link href="/admin/stories/new" className="btn btn-primary">{site.leader ? `Ask ${site.leader} a question` : "Add the first story"}</Link> : undefined}
+          note={admin ? `Each answer becomes one of ${site.their} stories.` : undefined}>
+          {admin
+            ? `Pick a question for ${site.leader ?? "them"}, like “What was your first job?” Write down ${site.their} answer, or have ${site.pronoun === "she" ? "her" : site.pronoun === "he" ? "him" : "them"} record it.`
+            : `${site.leader ?? "They"} will answer the questions we’ve always wanted to ask. Check back soon.`}
+        </EmptyState>
+      )}
 
       {showBook && <div className="si-book" role="region" aria-label="Printed book">
         <span className="si-book-text"><Icon name="book" size={20} /> These stories are becoming a printed book.</span>

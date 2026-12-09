@@ -1,4 +1,5 @@
 "use client";
+import { EmptyState } from "./EmptyState";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -450,8 +451,16 @@ export function PrayerBoard({ remembering, active, answered, moreAnswered, earli
       <div role="tabpanel" aria-label="All requests">
       {remembering.map((r) => <RememberCard key={r.personId} r={r} me={me} />)}
 
+      {!active.length && !answered.length && !remembering.length ? (
+        <EmptyState icon="pray" tone="blush" title="No prayer requests yet"
+          actions={<button type="button" className="btn btn-primary" onClick={() => setAsking(true)}>Ask for prayer</button>}
+          note="You can ask for anyone in the family, or keep it general.">
+          When someone needs prayer, ask here. Others tap Add to my prayers so you know they&apos;re with you.
+        </EmptyState>
+      ) : <>
       <h2 className="pr-section">Praying now</h2>
       {active.length ? active.map(card) : <p className="muted pr-empty">Nothing here right now. Ask for prayer when something is on your heart.</p>}
+      </>}
 
       {answered.length > 0 && (
         <>

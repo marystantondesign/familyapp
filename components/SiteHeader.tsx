@@ -1,4 +1,5 @@
 "use client";
+import { TreeMark } from "./TreeMark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -146,7 +147,7 @@ export function SiteHeader({ me }: { me: Me }) {
       <header className="site-header">
         <div className={`site-header-inner${back ? " has-back" : ""}`}>
           {back && <Link href={back} className="icon-btn phone-back" aria-label="Back"><Icon name="chevronLeft" size={22} stroke={1.8} /></Link>}
-          <Link href="/" className="brand">{site.name}</Link>
+          <Link href="/" className="brand"><TreeMark size={28} />{site.name}</Link>
           <Link href="/" className="phone-title">{PHONE_TITLES.find(([href]) => current(path, href))?.[1] ?? site.name}</Link>
           <nav aria-label="Main" className="main-nav">
             {NAV.map((n) => (

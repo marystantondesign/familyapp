@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { StoriesIndex } from "@/components/StoriesIndex";
-import { getSession } from "@/lib/auth";
+import { getSession, isAdmin } from "@/lib/auth";
 import { listOccasions } from "@/lib/data";
 import { featuredStory, publishedStories, storyPeople, wantsBook } from "@/lib/stories";
 
@@ -22,6 +22,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
       initial={{ theme: sp.theme ?? null, people: sp.people ?? "", occasions: sp.occasions ?? "", decades: sp.decades ?? "" }}
       want={want}
       canWant={!!s?.pid}
+      admin={isAdmin(s)}
     />
   );
 }

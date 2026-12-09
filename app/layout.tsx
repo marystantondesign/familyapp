@@ -1,6 +1,6 @@
 import { siteUrl } from "@/lib/sms";
 import type { Metadata, Viewport } from "next";
-import { Caveat, Figtree, Libre_Caslon_Text } from "next/font/google";
+import { Caveat, Figtree, Newsreader } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteProvider } from "@/components/SiteContext";
 import { getSite } from "@/lib/site";
@@ -10,7 +10,7 @@ import { whoAmI } from "@/lib/me";
 import { unreadSubmissions } from "@/lib/submissions";
 import "./globals.css";
 
-const serif = Libre_Caslon_Text({ subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-serif" });
+const serif = Newsreader({ subsets: ["latin"], weight: ["400", "500", "700"], style: ["normal", "italic"], variable: "--font-serif" });
 const sans = Figtree({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans" });
 const hand = Caveat({ subsets: ["latin"], weight: "500", variable: "--font-hand" });
 
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#FBF7F0" };
+export const viewport: Viewport = { themeColor: "#FFFDF9" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { session: s, stale } = await sessionState();

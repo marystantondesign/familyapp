@@ -3,12 +3,14 @@ import { Icon } from "@/components/Icon";
 import { RecipeGrid } from "@/components/RecipeBox";
 import { RecipeBoxSketch } from "@/components/Sketches";
 import { recipeBox } from "@/lib/recipes";
+import { EmptyState } from "@/components/EmptyState";
+import { getSite } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 /** The recipe box. Not in the nav: the way in is the card on the home page. */
 export default async function RecipesPage() {
-  const recipes = await recipeBox();
+  const [recipes, site] = await Promise.all([recipeBox(), getSite()]);
   return (
     <div className="rb">
       <Link href="/" className="rb-back desktop-only">&larr; Home</Link>
@@ -21,11 +23,11 @@ export default async function RecipesPage() {
         <Link href="/recipes/new" className="btn btn-primary rb-add"><Icon name="plus" size={16} stroke={2} />Add a recipe</Link>
       </div>
       {recipes.length > 0 ? <RecipeGrid recipes={recipes} /> : (
-        <div className="rb-empty">
-          <h2>The box is empty so far</h2>
-          <p>Add the first recipe. Paste it in however it&apos;s written, or snap a photo of the card.</p>
-          <Link href="/recipes/new" className="btn btn-primary"><Icon name="plus" size={16} stroke={2} />Add a recipe</Link>
-        </div>
+        <EmptyState icon="recipe" tone="sage" title="The recipe box is empty"
+          actions={<Link href="/recipes/new" className="btn btn-primary">Add the first recipe</Link>}
+          note={site.leader ? `Tip: say who it came from, like “${site.leader}’s tamales.”` : "Tip: say who it came from."}>
+          Start with the dish everyone asks for. Type it in, paste it, or snap a photo of the handwritten card.
+        </EmptyState>
       )}
     </div>
   );

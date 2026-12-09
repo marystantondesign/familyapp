@@ -10,6 +10,7 @@ import { Icon } from "@/components/Icon";
 import { recipeCount } from "@/lib/recipes";
 import { storyCount } from "@/lib/stories";
 import { whenLabel } from "@/lib/when";
+import { getSession, isAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,7 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const [hero, collections, people, bdays, past, recipes, stories] = await Promise.all([heroSlides(), featuredCollections(), everyoneInOrder(), birthdaysToday(), onThisDay(), recipeCount(), storyCount()]);
   const site = await getSite();
+  const admin = isAdmin(await getSession());
 
   // Birthday takeover: on someone's birthday the hero is theirs, fading through photos of them across the years.
   const celebrating = bdays.filter((b) => !b.inMemory);
@@ -66,10 +68,24 @@ export default async function Home() {
           </div>
         </section>
       ) : (
-        <section className="featured">
-          <h2 className="section-title">Start the collection</h2>
-          <p className="lede">Add the first photos and tag who&apos;s in them.</p>
-          <Link href="/upload" className="btn btn-primary">Add photos</Link>
+        <section className="featured getting-started">
+          <h2 className="section-title">Ways to get started</h2>
+          <div className="gs-list">
+            <Link href="/upload" className="gs-item">
+              <span className="gs-icon forest" aria-hidden="true"><Icon name="plus" size={20} stroke={2} /></span>
+              <span><strong>Add the first photos</strong><span>Old prints and phone photos both work</span></span>
+            </Link>
+            <Link href="/people" className="gs-item">
+              <span className="gs-icon blush" aria-hidden="true"><Icon name="family" size={20} /></span>
+              <span><strong>Build the family tree</strong><span>{site.leader ? `Start with ${site.leader}’s children` : "Start with the family leader’s children"}</span></span>
+            </Link>
+            {admin && (
+              <Link href="/admin/password" className="gs-item">
+                <span className="gs-icon vermilion" aria-hidden="true"><Icon name="mail" size={20} /></span>
+                <span><strong>Invite the family</strong><span>Send them the link and the family password</span></span>
+              </Link>
+            )}
+          </div>
         </section>
       )}
 

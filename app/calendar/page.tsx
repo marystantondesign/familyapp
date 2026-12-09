@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { Icon } from "@/components/Icon";
+import { EmptyState } from "@/components/EmptyState";
 import { MonthCalendar, type CalItem } from "@/components/MonthCalendar";
 import { birthdays, calendarGatherings, listPeople } from "@/lib/data";
 import { importantDates, shortMonthDay } from "@/lib/people";
@@ -71,7 +72,13 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
               </Link>
             ))}
           </div>
-        ) : <p className="muted">No birthdays saved yet. Select a day, then Add event.</p>}
+        ) : bdays.length === 0 ? (
+          <EmptyState icon="cake" tone="blush" title="No birthdays yet"
+            actions={<><Link href="/people" className="btn btn-primary">Build the family tree</Link><Link href="/people/new-date?kind=other" className="btn">Add a date</Link></>}
+            note="To add a gathering, select a day on the calendar, then Add event.">
+            Birthdays show up here by themselves once people are on the family tree with their birthdays.
+          </EmptyState>
+        ) : <p className="muted">No birthdays coming up soon.</p>}
         {quiet.length > 0 && (
           <ul className="quiet-dates">
             {quiet.map((q) => <li key={q.key}><Icon name="moon" size={16} /><span><Link href={q.href}>{q.text}</Link>, {q.when}</span></li>)}

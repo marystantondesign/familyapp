@@ -1,7 +1,7 @@
 /** Pencil illustrations from the round 11 designs. Ink strokes, muted brown hatching, card cream fills. */
-const INK = "#2B1D1A";
-const HATCH = "#9C8670";
-const CREAM = "#FFFCF6";
+const INK = "#24302A";
+const HATCH = "#8A938C";
+const CREAM = "#FFFDF9";
 
 export function RecipeBoxSketch({ height = 120, label = true }: { height?: number; label?: boolean }) {
   return (

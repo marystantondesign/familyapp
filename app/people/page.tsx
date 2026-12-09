@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { FamilyTree } from "@/components/FamilyTree";
 import { earlierTree, familyTree, groupPhotos } from "@/lib/family";
+import { EmptyTree } from "@/components/EmptyTree";
+import { getSession, isAdmin } from "@/lib/auth";
+import { getSite } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -9,12 +12,21 @@ export default async function People({ searchParams }: { searchParams: Promise<{
   const elders = await earlierTree();
   const openEarlier = (await searchParams).earlier === "1";
   const cards = await Promise.all(groups.filter((g) => g.people.length).map(async (g) => ({ ...g, photos: await groupPhotos(g.people.map((p) => p.id)) })));
+  const [s, site] = await Promise.all([getSession(), getSite()]);
+  // Nobody connected to the person at the top yet (a brand-new site): the empty tree with spaces to fill in.
+  const lonely = !!tree && tree.children.length === 0 && tree.partners.length === 0 && !tree.groups.some((g) => g.partner) && (elders?.parents.length ?? 0) === 0;
+  const leaderLabel = site.pronoun === "she" ? "Matriarch" : site.pronoun === "he" ? "Patriarch" : "Family leader";
   const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
   return (
     <>
       <h1 className="sr-only">Our family</h1>
-      <FamilyTree tree={tree} earlier={earlier} siblings={rootSiblings} everyone={everyone.map(({ id, name }) => ({ id, name }))}
-        earlierTree={elders} openEarlier={openEarlier} />
+      {lonely && tree ? (
+        <EmptyTree root={{ id: tree.person.id, name: tree.person.name, avatarUrl: tree.person.avatarUrl ?? null }} site={site} admin={isAdmin(s)} label={leaderLabel}
+          me={s?.pid ? { id: s.pid, name: everyone.find((p) => p.id === s.pid)?.name ?? s.name } : null} />
+      ) : (
+        <FamilyTree tree={tree} earlier={earlier} siblings={rootSiblings} everyone={everyone.map(({ id, name }) => ({ id, name }))}
+          earlierTree={elders} openEarlier={openEarlier} />
+      )}
 
       {cards.length > 0 && (
         <section className="family-groups">

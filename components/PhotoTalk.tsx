@@ -89,7 +89,7 @@ const FRESH_MS = 2200;
 
 const initial = (name: string) => name.trim().charAt(0).toUpperCase() || "?";
 /** A warm tint per person, so avatars are easy to tell apart. */
-const TINTS = ["#B39A80", "#9C8670", "#C4B095", "#A88B7A", "#B9A58C", "#8F7B68"];
+const TINTS = ["#B39A80", "#8A938C", "#C5C9C1", "#A3ABA4", "#B7BEB6", "#737B75"];
 const tint = (name: string) => TINTS[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % TINTS.length];
 /** Their profile photo, or their initial when they have none. */
 function Avatar({ name, url, small }: { name: string; url?: string | null; small?: boolean }) {

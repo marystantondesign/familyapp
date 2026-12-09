@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { pickablePeople, resolveMe } from "@/lib/me";
-import { familyPassword, roleForPassword } from "@/lib/auth";
+import { adminAccount, familyPassword, roleForPassword } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { pickerPhoto } from "@/lib/promPhoto";
-import { claimSite, type ClaimBody } from "@/lib/claim";
+import { claimSite, inviteCodeMatches, type ClaimBody } from "@/lib/claim";
 import { isFirstRun, runSetup, type SetupBody } from "@/lib/setup";
 import { cookieOptions, DEVICE_COOKIE, SESSION_COOKIE, signSession, verifySession } from "@/lib/session";
 
@@ -20,7 +20,7 @@ const WINDOW = "15 minutes";
  * family password (lib/claim). It answers { setup: true }, and setup goes on with the new admin password.
  */
 export async function POST(req: NextRequest) {
-  const body = (await req.json()) as { password?: string; check?: boolean; personId?: number; setup?: SetupBody; claim?: ClaimBody };
+  const body = (await req.json()) as { password?: string; check?: boolean; personId?: number; setup?: SetupBody; claim?: ClaimBody; checkCode?: boolean };
 
   // Slow down guessing: five wrong passwords from one place in 15 minutes, then a wait.
   const key = (req.headers.get("x-forwarded-for")?.split(",")[0] || req.headers.get("x-real-ip") || "unknown").trim();
@@ -28,6 +28,15 @@ export async function POST(req: NextRequest) {
   if ((recent?.n ?? 0) >= LIMIT)
     return NextResponse.json({ error: "Too many tries. Wait 15 minutes and try again." }, { status: 429 });
 
+  // Step 1 of setup checks the invite code alone, so a wrong one shows up right away. Wrong codes count as tries.
+  if (body.claim && body.checkCode) {
+    if ((await adminAccount()).claimed) return NextResponse.json({ error: "This site already has an admin. Sign in with the family or admin password." }, { status: 409 });
+    if (!inviteCodeMatches(body.claim.code ?? "")) {
+      await q(`insert into login_attempts (key) values ($1)`, [key]);
+      return NextResponse.json({ error: "That invite code didn't match." }, { status: 401 });
+    }
+    return NextResponse.json({ ok: true });
+  }
   if (body.claim) {
     const out = await claimSite(body.claim);
     if ("error" in out) {
